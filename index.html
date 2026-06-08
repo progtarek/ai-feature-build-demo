@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Application Pipeline</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="Application pipeline controls">
+        <div>
+          <p class="eyebrow">Pipeline</p>
+          <h1>Application Tracker</h1>
+        </div>
+        <div class="toolbar-actions">
+          <button id="exportCsvButton" class="button secondary" type="button">Export CSV</button>
+          <button id="clearFiltersButton" class="button secondary" type="button">Clear Filters</button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Application status summary">
+        <div class="stat">
+          <span class="stat-label">Saved</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">High Fit</span>
+          <strong id="highFitCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Follow Up</span>
+          <strong id="followUpCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Interviews</span>
+          <strong id="interviewCount">0</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="applicationForm" class="panel" autocomplete="off">
+          <h2 id="formTitle">Add Application</h2>
+          <label>
+            Company
+            <input id="companyInput" name="company" required />
+          </label>
+          <label>
+            Role
+            <input id="roleInput" name="role" required />
+          </label>
+          <label>
+            Job URL
+            <input id="urlInput" name="url" type="url" />
+          </label>
+          <div class="two-column">
+            <label>
+              Source
+              <select id="sourceInput" name="source">
+                <option>LinkedIn</option>
+                <option>Company Site</option>
+                <option>Referral</option>
+                <option>Remote Board</option>
+                <option>Email</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="statusInput" name="status">
+                <option>Shortlisted</option>
+                <option>Ready to Apply</option>
+                <option>Applied</option>
+                <option>Needs Follow Up</option>
+                <option>Interviewing</option>
+                <option>Rejected</option>
+                <option>Archived</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-column">
+            <label>
+              Location
+              <input id="locationInput" name="location" />
+            </label>
+            <label>
+              Fit Score
+              <select id="fitInput" name="fit">
+                <option>10</option>
+                <option>9</option>
+                <option>8</option>
+                <option>7</option>
+                <option>6</option>
+                <option>5</option>
+                <option>4</option>
+                <option>3</option>
+                <option>2</option>
+                <option>1</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Next Step
+            <input id="nextStepInput" name="nextStep" />
+          </label>
+          <label>
+            Notes
+            <textarea id="notesInput" name="notes" rows="5"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="saveButton" class="button primary" type="submit">Save Application</button>
+            <button id="cancelEditButton" class="button secondary hidden" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <section class="list-panel">
+          <div class="filters">
+            <label>
+              Search
+              <input id="searchInput" placeholder="Company, role, location, notes" />
+            </label>
+            <label>
+              Status
+              <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option>Shortlisted</option>
+                <option>Ready to Apply</option>
+                <option>Applied</option>
+                <option>Needs Follow Up</option>
+                <option>Interviewing</option>
+                <option>Rejected</option>
+                <option>Archived</option>
+              </select>
+            </label>
+            <label>
+              Minimum Fit
+              <select id="minFitFilter">
+                <option value="">Any Fit</option>
+                <option>10</option>
+                <option>9</option>
+                <option>8</option>
+                <option>7</option>
+                <option>6</option>
+                <option>5</option>
+              </select>
+            </label>
+          </div>
+          <div id="applicationList" class="application-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="applicationTemplate">
+      <article class="application-card">
+        <div class="card-head">
+          <div>
+            <h3 class="role"></h3>
+            <p class="company"></p>
+          </div>
+          <span class="fit-badge"></span>
+        </div>
+        <div class="meta"></div>
+        <p class="next-step"></p>
+        <p class="notes"></p>
+        <div class="card-actions">
+          <select class="status-select" aria-label="Update status"></select>
+          <a class="button secondary open-link" target="_blank" rel="noreferrer">Open</a>
+          <button class="button secondary edit-button" type="button">Edit</button>
+          <button class="button danger delete-button" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
